@@ -1,0 +1,173 @@
+{% extends "Master.html" %} {% block content %} {% load static %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/7f51a714a3.js" crossorigin="anonymous"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+    .container-fluid {
+        text-align: center;
+    }
+    
+    .container-fluid a:hover {
+        color: white;
+        background-color: aqua;
+        border: none;
+        font-size: large;
+    }
+    
+    .img_1 {
+        height: 100px;
+        width: 100px;
+        position: static;
+        border-radius: 50%;
+        margin-left: 650px;
+        padding: 10px;
+    }
+    
+    .img_2 {
+        height: 100px;
+        width: 100px;
+        position: static;
+        border-radius: 50%;
+        margin-left: 0px;
+        padding: 10px;
+    }
+    
+    .con1 {
+        transform: translateY(50px);
+        border-bottom-right-radius: 100px;
+        border-top-right-radius: 100px;
+        width: 780px;
+        margin-left: -50px;
+        box-shadow: 0px 0px 5px 0px black;
+    }
+    
+    .text {
+        position: absolute;
+        margin-top: -80px;
+        margin-left: 100px;
+        color: white;
+        text-shadow: 3px 0px 5px black;
+    }
+    
+    .text1 {
+        position: absolute;
+        margin-top: -80px;
+        margin-left: 600px;
+        color: white;
+        text-shadow: 3px 0px 5px black;
+    }
+    
+    .con2 {
+        transform: translateY(50px);
+        border-bottom-left-radius: 100px;
+        border-top-left-radius: 100px;
+        width: 810px;
+        margin-left: 700px;
+        box-shadow: 0px 0px 5px 0px black;
+    }
+    
+    .con3 {
+        margin-top: -100px;
+        border-bottom-left-radius: 100px;
+        border-top-left-radius: 100px;
+        width: 810px;
+        margin-left: 700px;
+        box-shadow: 0px 0px 5px 0px black;
+    }
+    
+    .left {
+        margin-top: -40px;
+        margin-left: 20px;
+        height: 30px;
+        width: 30px;
+        padding-left: 8px;
+        padding-top: 2px;
+        border: 1px solid black;
+        border-radius: 100%;
+    }
+    
+    .Follw {
+        position: absolute;
+        margin-top: -40px;
+        margin-left: 100px;
+        font-size: 25px;
+        text-shadow: 0px 2px 3px black;
+        color: white;
+    }
+    
+    .Follw1 {
+        position: absolute;
+        margin-top: -40px;
+        margin-left: 520px;
+        font-size: 25px;
+        text-shadow: 0px 2px 3px black;
+        color: white;
+    }
+    
+    input[type="text"] {
+        position: relative;
+        top: 20px;
+        left: 550px;
+        padding: 10px;
+        border-radius: 7px;
+        border: none;
+        background-color: bisque;
+    }
+    
+    button {
+        position: relative;
+        left: 570px;
+        top: 20px;
+        padding: 10px;
+        width: 100px;
+        border: none;
+        background-color: rgb(19, 218, 218);
+        box-shadow: 0px 0px 10px 0px rgb(19, 218, 218);
+        border-radius: 7px;
+    }
+</style>
+<div class="container bg-light w-25 mt-4">
+    <h3 class="text-success ps-3">Menu Items Transactions</h3>
+</div>
+<div class="mt-0 container-fluid bg-light p-2">
+    <a href="{% url 'menu_entry' %}" class="btn btn-primary  me-5"><i class="fa-solid fa-pen pe-2"></i>Insert</a>
+    <a href="{% url 'displaymenu' %}" class="btn btn-primary me-5"><i class="fa-solid fa-eye pe-2"></i>View</a>
+    <a href="#" class="btn btn-primary me-5"><i class="fa-solid fa-pen-to-square pe-2"></i>Update</a>
+    <a href="{% url 'search_menu' %}" class="btn btn-primary me-5"><i class="fa-brands fa-searchengin pe-2"></i>Search</a>
+</div>
+<div class="left btn-light">
+    <a href="{% url 'index_page' %}"><i class="fa-solid fa-arrow-left"></i></a>
+</div>
+<form method="GET" action="{% url 'search_menu' %}">
+    <input type="text" name="q" placeholder="Search by Item name…" value="{{ request.GET.q }}">
+    <button type="submit">Search</button>
+</form>
+<table class="table table-striped mt-5 fs-5 w-75 ms-5">
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Image</th>
+    </tr>
+    {% for item in items %}
+    <tr>
+        <td>{{ item.item_name }}</td>
+        <td>{{ item.item_desc }}</td>
+        <td>{{ item.item_price }}</td>
+        <td>
+            {% if item.item_image %}
+            <img src="{{ item.item_image.url }}" width="100" alt="{{ item.item_name }}"> {% else %} No Image {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No items found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+    AOS.init();
+</script> {% endblock %}
